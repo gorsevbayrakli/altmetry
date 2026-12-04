@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Altmetry · Büyüyen şirketler için uygulamalı yapay zekâ</title>
+<meta name="description" content="Altmetry, ekibinizin elle yaptığı işi yapay zekâya devrediyor. 20 ile 250 kişi arası şirketler için bir haftalık teşhis, 4–6 haftalık pilot; son karar her zaman bir insanda.">
+<link rel="canonical" href="https://altmetry.com/tr">
+<link rel="alternate" hreflang="en" href="https://altmetry.com/">
+<link rel="alternate" hreflang="tr" href="https://altmetry.com/tr">
+<link rel="alternate" hreflang="x-default" href="https://altmetry.com/">
+<meta property="og:title" content="Altmetry · Büyüyen şirketler için uygulamalı yapay zekâ">
+<meta property="og:description" content="Ekibinizin elle yaptığı işi yapay zekâya devrediyoruz. Bir haftalık teşhis, 4–6 haftalık pilot.">
+<meta property="og:url" content="https://altmetry.com/tr">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* One long scroll-driven stage: pinned scenes, a swapping card deck, project cards scattered on a desk, a fanned workshop shelf. 8px grid throughout. */
+:root{
+  --bg:#131313; --fg:#F3F3EF; --mute:#9E9E98; --line:#2A2A2A; --raise:#1C1C1C;
+  --acc:#B6F419; --acc-ink:#131313; --acc-tx:#B6F419;
+  --c1:#B6F419; --i1:#131313; --c2:#F3F3EF; --i2:#131313; --c3:#232323; --i3:#F3F3EF; --c4:#E4E4E0; --i4:#131313;
+  --f:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+  --gl:max(16px, env(safe-area-inset-left,0px)); --gr:max(16px, env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+@media (min-width:900px){:root{--gl:max(48px, env(safe-area-inset-left,0px));--gr:max(48px, env(safe-area-inset-right,0px))}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .6s var(--ease),color .6s var(--ease);overflow-x:clip}
+::selection{background:var(--acc);color:var(--acc-ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}
+a{color:inherit}
+.wrap{padding-left:var(--gl);padding-right:var(--gr);max-width:1440px;margin-inline:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}::-webkit-scrollbar-track{background:var(--bg)}
+
+
+/* top bar */
+.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:70;pointer-events:none}
+.tr8{display:flex;align-items:center;gap:var(--s2)}
+.lang{pointer-events:auto;min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0 var(--s3);border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:var(--fg);background:color-mix(in oklab,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lang:hover{background:var(--raise)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:var(--s4)}
+.logo{pointer-events:auto;font-weight:700;font-size:22px;letter-spacing:-0.03em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s4);border-radius:999px;background:color-mix(in oklab,var(--bg) 80%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--fg)}
+.talk{pointer-events:auto;display:inline-flex;align-items:center;gap:var(--s3);text-decoration:none;font-weight:500;min-height:44px;padding:0 var(--s1) 0 var(--s4);border-radius:999px;background:color-mix(in oklab,var(--bg) 80%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--fg)}
+.talk span.o{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transition:transform .4s var(--ease)}
+.talk:hover span.o{transform:rotate(45deg)}
+.talk svg{width:16px;height:16px}
+@media (max-width:420px){.talk .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.talk{padding:0 var(--s1)}}
+
+/* round menu */
+.menu-btn{pointer-events:auto;padding:0;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .4s var(--ease)}
+.menu-btn:hover{transform:scale(1.08)}
+.menu-btn i{display:block;width:20px;height:2px;background:currentColor;position:relative;transition:transform .4s var(--ease),background .2s}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;transition:transform .4s var(--ease)}
+.menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
+.menu-btn[aria-expanded="true"]{background:var(--acc-ink);color:var(--acc)}
+.menu-btn[aria-expanded="true"] i{background:transparent}
+.menu-btn[aria-expanded="true"] i::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i::after{transform:translateY(-6px) rotate(-45deg)}
+.overlay{position:fixed;inset:0;z-index:65;background:var(--acc);color:var(--acc-ink);clip-path:circle(0 at calc(100% - var(--gr) - 24px) 40px);transition:clip-path .8s var(--ease);display:flex;align-items:center}
+.overlay.on{clip-path:circle(150% at calc(100% - var(--gr) - 24px) 40px)}
+.overlay ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.overlay a{font-weight:700;font-size:clamp(2.5rem,8vw,5.5rem);line-height:1.05;letter-spacing:-0.035em;text-decoration:none;display:inline-block;transition:transform .4s var(--ease)}
+.overlay a:hover{transform:translateX(16px)}
+
+
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;padding-block:var(--s10) var(--s9);overflow:hidden}
+.hero h1{margin:0 auto;font-weight:600;font-size:clamp(2.5rem,6.2vw,5.5rem);line-height:1.02;letter-spacing:-0.035em;max-width:15ch;text-wrap:balance;position:relative;z-index:2}
+.hero h1 em{font-style:normal;color:var(--acc-tx)}
+:root .hero h1 em{color:var(--acc-tx)}
+.hero p{margin:var(--s5) auto 0;max-width:46ch;color:var(--mute);font-size:18px;position:relative;z-index:2}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin-top:var(--s6);position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s5);border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--fg);transition:transform .3s var(--ease),background .3s,color .3s}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+.floaters{position:absolute;inset:0;pointer-events:none;z-index:1}
+.fl{position:absolute;padding:var(--s3) var(--s4);border-radius:16px;font-weight:700;font-size:18px;letter-spacing:-0.01em;box-shadow:0 16px 40px rgba(0,0,0,.22);transition:transform .9s var(--ease);will-change:transform;display:flex;align-items:center;gap:var(--s2)}
+.fl small{font-weight:500;font-size:14px;opacity:.85}
+.skip{position:fixed;left:var(--gl);top:-80px;z-index:120;padding:var(--s3) var(--s4);border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:600;text-decoration:none}
+.skip:focus{top:var(--s4)}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fl i{width:8px;height:8px;border-radius:50%;background:currentColor}
+@media (max-width:760px){.fl.f3,.fl.f4{display:none}.fl{font-size:16px}.fl.f1{left:var(--gl)!important;top:96px!important}.fl.f2{left:auto!important;right:var(--gr)!important;top:auto!important;bottom:48px!important}}
+
+/* scene 1: pinned marquee + swapping deck */
+.pin{position:relative}
+.pin .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+#bring{height:420svh}
+.marq{position:absolute;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:600;font-size:clamp(4rem,9vw,8.5rem);letter-spacing:-0.035em;line-height:1;will-change:transform;color:var(--fg)}
+.marq span{padding-right:48px}
+.marq span:nth-child(even){color:var(--acc-tx)}
+.deck{position:relative;width:min(360px,80vw);height:min(440px,62svh);z-index:2}
+.card{position:absolute;inset:0;border-radius:24px;padding:var(--s5);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 64px rgba(0,0,0,.32);transition:transform .9s var(--ease),opacity .6s var(--ease)}
+.card.next{transform:translateY(110%) rotate(8deg);opacity:0}
+.card.past{transform:translateY(-110%) rotate(-8deg);opacity:0}
+.card.now{transform:none;opacity:1}
+.card h3{margin:0;font-size:28px;line-height:1.05;letter-spacing:-0.02em;font-weight:700}
+.card p{margin:var(--s2) 0 0;font-size:15px;line-height:1.45;opacity:.9}
+.k1{background:var(--c1);color:var(--i1)}.k2{background:var(--c2);color:var(--i2)}.k3{background:var(--c3);color:var(--i3)}.k4{background:var(--c4);color:var(--i4)}
+.viz{flex:1;display:grid;place-items:center}
+.fr{width:100%;aspect-ratio:4/3;border-radius:12px;border:1.5px solid currentColor;position:relative;background-image:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px);background-size:16px 16px;background-position:-1px -1px;opacity:.9}
+.fr::before{content:"";position:absolute;inset:0;background:inherit;opacity:0}
+.fr .lab{position:absolute;top:-28px;left:0;font-size:14px;font-weight:600}
+.fr .blk{position:absolute;border-radius:6px;background:currentColor}
+.fr .gridfade{position:absolute;inset:0;border-radius:12px;background:var(--fade)}
+.k1 .fr{--fade:color-mix(in oklab,var(--c1) 82%,transparent)}
+.sw2{display:flex;gap:var(--s2);padding:var(--s1);border-radius:999px;border:1.5px solid currentColor;position:relative}
+.sw2 span{position:relative;z-index:2;min-width:96px;text-align:center;padding:var(--s3) var(--s4);font-weight:600;transition:color .4s}
+.sw2 .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 8px);border-radius:999px;background:currentColor;animation:knob 2.4s var(--ease) infinite alternate}
+.sw2 span.a{color:var(--c2);animation:ca 2.4s var(--ease) infinite alternate}
+.sw2 span.b{animation:cb 2.4s var(--ease) infinite alternate}
+@keyframes knob{0%,35%{transform:translateX(0)}65%,100%{transform:translateX(calc(100% + 8px))}}
+@keyframes ca{0%,35%{color:var(--c2)}65%,100%{color:var(--i2)}}
+@keyframes cb{0%,35%{color:var(--i2)}65%,100%{color:var(--c2)}}
+.trk{width:100%;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.trk::before{content:"";position:absolute;left:12.5%;right:12.5%;top:7px;height:2px;background:currentColor;opacity:.3}
+.trk div{display:grid;justify-items:center;gap:var(--s2);font-size:14px;font-weight:600;position:relative;text-align:center}
+.trk div::before{content:"";width:16px;height:16px;border-radius:50%;background:currentColor}
+.trk div.live::before{background:var(--acc);box-shadow:0 0 0 6px color-mix(in oklab,var(--acc) 30%,transparent);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in oklab,var(--acc) 0%,transparent)}}
+.rul{width:100%;display:grid;gap:var(--s3)}
+.rul div{display:flex;align-items:center;gap:var(--s3);font-weight:600;font-size:15px}
+.rul div b{height:24px;border-radius:4px;background:currentColor;display:block}
+.prog{position:absolute;bottom:var(--s6);left:50%;transform:translateX(-50%);display:flex;gap:var(--s2);z-index:3}
+.prog i{width:24px;height:4px;border-radius:4px;background:var(--line);transition:background .4s,width .4s var(--ease)}
+.prog i.on{background:var(--acc);width:48px}
+
+/* section heads */
+.sh{display:grid;gap:var(--s4) var(--s7);grid-template-columns:1fr;align-items:end;padding-block:var(--s10) var(--s7)}
+@media (min-width:900px){.sh{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.sh h2{margin:0;font-weight:600;font-size:clamp(2.5rem,5.6vw,5rem);line-height:1;letter-spacing:-0.035em;text-wrap:balance}
+.sh p{margin:0;color:var(--mute);font-size:18px;max-width:42ch}
+
+/* scene 2: a product being made, one device that changes as you scroll */
+#process{height:460svh}
+#process .stick{place-items:center}
+.mk{width:100%;display:grid;gap:var(--s6) var(--s8);grid-template-columns:1fr;align-items:center}
+@media (min-width:960px){.mk{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.mk h2{margin:0 0 var(--s5);font-weight:600;font-size:clamp(2.25rem,4.4vw,4rem);line-height:1;letter-spacing:-0.035em}
+.steps{list-style:none;margin:0;padding:0 0 0 var(--s5);display:grid;gap:var(--s2);position:relative}
+.steps::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.steps .bar{position:absolute;left:0;top:8px;width:2px;height:0;background:var(--acc);border-radius:2px;transition:height .5s var(--ease)}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:var(--s3);padding-block:var(--s2);color:var(--mute);transition:color .4s}
+.steps li b{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;padding-top:8px}
+.steps li h3{margin:0;font-weight:600;font-size:clamp(20px,2vw,26px);line-height:1.2;letter-spacing:-0.02em}
+.steps li p{margin:var(--s1) 0 0;font-size:16px;line-height:1.45;max-width:36ch;display:none}
+.steps li.on{color:var(--fg)}
+.steps li.on b{color:var(--acc-tx)}
+.steps li.on p{display:block;color:var(--mute)}
+.dev{position:relative;border-radius:16px;background:var(--raise);border:1px solid var(--line);box-shadow:0 32px 80px rgba(0,0,0,.3);overflow:hidden;aspect-ratio:4/3;max-width:100%}
+.dev .chrome{height:40px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border-bottom:1px solid var(--line)}
+.dev .chrome i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dev .chrome span{margin-left:var(--s3);font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.dev .lay{position:absolute;inset:40px 0 0 0;padding:var(--s5);opacity:0;transform:scale(.97);transition:opacity .6s var(--ease),transform .8s var(--ease);display:grid}
+.dev .lay.on{opacity:1;transform:none}
+/* L1 spreadsheet */
+.sheet{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-content:start}
+.sheet i{height:28px;border-radius:4px;background:color-mix(in oklab,var(--fg) 8%,transparent)}
+.sheet i.hd{background:color-mix(in oklab,var(--fg) 18%,transparent)}
+.sheet i.bad{background:#E5484D;opacity:.85}
+.clock{position:absolute;right:var(--s5);bottom:var(--s5);background:var(--fg);color:var(--bg);border-radius:12px;padding:var(--s3) var(--s4);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.clock small{display:block;font-weight:500;font-size:13px;opacity:.85}
+/* L2 wireframe */
+.wire{position:relative;display:grid;grid-template-columns:1fr 2fr;gap:var(--s3)}
+.wire i{border-radius:8px;border:2px dashed color-mix(in oklab,var(--fg) 35%,transparent)}
+.wire .main{display:grid;gap:var(--s3);grid-template-rows:56px 1fr 1fr}
+.wire .main i.sel{border:2px solid var(--acc);position:relative}
+.wire .main i.sel::after{content:"640 × 56";position:absolute;right:-2px;bottom:-26px;background:var(--acc);color:var(--acc-ink);font:600 12px/1 var(--f);padding:4px 8px;border-radius:4px}
+/* L3 code */
+.code{display:grid;gap:12px;align-content:start;font-variant-numeric:tabular-nums}
+.code div{display:flex;gap:var(--s2);align-items:center}
+.code em{font-style:normal;font-size:13px;color:var(--mute);width:24px;text-align:right}
+.code b{height:10px;border-radius:5px;display:block}
+/* L4 live */
+.live{display:grid;gap:var(--s3);grid-template-rows:auto 1fr}
+.live .hb{border-radius:12px;background:var(--acc);color:var(--acc-ink);padding:var(--s5);display:grid;gap:var(--s2)}
+.live .hb strong{font-size:24px;line-height:1.1;letter-spacing:-0.02em;padding-right:80px}
+.live .hb span{display:inline-flex;width:max-content;padding:var(--s2) var(--s4);border-radius:999px;background:var(--acc-ink);color:var(--acc);font-weight:600;font-size:14px}
+.live .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.live .cards i{border-radius:12px;background:color-mix(in oklab,var(--fg) 8%,transparent)}
+.badge{position:absolute;right:var(--s5);top:var(--s5);display:inline-flex;align-items:center;gap:var(--s2);background:var(--fg);color:var(--bg);border-radius:999px;padding:var(--s2) var(--s3);font-weight:600;font-size:14px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#30A46C;box-shadow:0 0 0 4px rgba(48,164,108,.3)}
+/* L5 watch */
+.watch{position:relative}
+.watch svg{width:100%;height:100%}
+.toast{position:absolute;left:var(--s5);bottom:var(--s5);background:var(--fg);color:var(--bg);border-radius:12px;padding:var(--s3) var(--s4);font-size:15px;max-width:260px;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.toast small{display:block;font-size:13px;opacity:.7;margin-bottom:var(--s1)}
+@media (max-width:959px){.steps li:not(.on){display:none}.steps{padding-left:var(--s4)}.mk h2{margin-bottom:var(--s3)}.dev{aspect-ratio:5/4}}
+/* work: cards scattered on a desk; drag them, click to open */
+.hint{margin:calc(-1 * var(--s5)) 0 var(--s5);color:var(--mute);font-size:15px;font-weight:500}
+.hint .t{display:none}
+@media (hover:none),(max-width:899px){.hint .m{display:none}.hint .t{display:inline}}
+.desk{position:relative;height:calc(var(--cw) * 1.8 + 96px);margin-bottom:var(--s9);--cw:clamp(280px,26vw,380px)}
+.dc{position:absolute;left:calc((100% - var(--cw)) * var(--x));top:calc(var(--cw) * var(--y));width:var(--cw);padding:var(--s3) var(--s3) var(--s4);border-radius:16px;transform:rotate(var(--r));box-shadow:0 12px 32px rgba(36,20,31,.18);transition:transform .7s var(--ease) var(--d,0s),opacity .5s var(--ease) var(--d,0s),box-shadow .5s var(--ease);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;z-index:var(--z)}
+.desk:not(.in) .dc{opacity:0;transform:translateY(-48px) rotate(calc(var(--r) * 2.5))}
+.desk.settled .dc{--d:0s}
+.dc:hover,.dc:focus-within{transform:rotate(0deg) scale(1.04);box-shadow:0 24px 56px rgba(36,20,31,.28)}
+.dc.drag{cursor:grabbing;transform:rotate(0deg) scale(1.06);box-shadow:0 32px 72px rgba(36,20,31,.32)}
+.dc img{-webkit-user-drag:none;pointer-events:none}
+.ph{display:grid;place-items:center;aspect-ratio:4/3;border-radius:8px;background:var(--g);color:var(--gi);overflow:hidden}
+.ph .brw{width:90%}
+.ph .brw img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.ph .phone{height:86%;border-width:6px;border-radius:24px}
+.ph .word{font-weight:800;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-0.04em}
+.dc .cap{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s4) var(--s1) 0}
+.dc h3{margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em;line-height:1.1}
+.dc .cap span{font-size:14px;font-weight:600;opacity:.85;white-space:nowrap}
+.dc .open{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;border-radius:inherit;cursor:inherit;font:inherit;color:transparent}
+.dc .open:focus-visible{outline:2px solid var(--acc-tx);outline-offset:4px}
+@media (max-width:899px){
+  .desk{height:auto;display:grid;padding-bottom:var(--s9);margin-bottom:0}
+  .dc{position:relative;left:auto;top:auto;width:min(100%,400px);justify-self:center;transform:rotate(calc(var(--r) * .5));touch-action:auto;cursor:pointer}
+  .dc+.dc{margin-top:var(--s3)}
+  .desk:not(.in) .dc{transform:translateY(-32px) rotate(var(--r))}
+}
+/* opened card */
+.wd{border:0;padding:0;border-radius:24px;width:calc(100% - 32px);max-width:1040px;max-height:calc(100svh - 32px);background:var(--bg);color:var(--fg);box-shadow:0 40px 120px rgba(36,20,31,.35);overflow:auto}
+.wd[open]{animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.wd::backdrop{background:rgba(36,20,31,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.wd .inn{display:grid;grid-template-columns:1fr}
+@media (min-width:900px){.wd .inn{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.wd .ph{border-radius:0;aspect-ratio:auto;min-height:320px;padding:var(--s6)}
+.wd .ph .brw{width:100%}
+.wd .ph .phone{height:auto;width:min(240px,60%);aspect-ratio:9/19.5}
+.wd .txt{padding:var(--s7) var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s4)}
+.wd h3{margin:0;font-weight:700;font-size:clamp(2.25rem,4vw,3.5rem);line-height:1;letter-spacing:-0.04em}
+.wd .what{margin:0;font-size:20px;line-height:1.4;max-width:32ch}
+.wd .tags{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;font-weight:500;margin-top:auto;padding-top:var(--s4)}
+.wd .tags span+span::before{content:"/";margin-right:var(--s3);opacity:.5}
+.wd .pill{display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-radius:999px;border:1.5px solid currentColor;font-weight:600;font-size:15px}
+.wd .pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.wd .x{position:absolute;top:var(--s4);right:var(--s4);width:48px;height:48px;border-radius:50%;border:0;background:var(--fg);color:var(--bg);cursor:pointer;display:grid;place-items:center;z-index:2}
+.wd .x svg{width:16px;height:16px}
+.blank{display:inline-block;border:1.5px dashed currentColor;border-radius:8px;padding:var(--s2) var(--s3);font-weight:500;font-size:15px;opacity:.8}
+
+.brw{width:92%;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.brw .bar{height:28px;display:flex;align-items:center;gap:8px;padding:0 var(--s3);background:#EDEDEA}
+.brw .bar i{width:8px;height:8px;border-radius:50%;background:#C9C9C4}
+.brw .bar span{margin-left:var(--s2);font-size:14px;color:#55554F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brw img,.phone img{display:block;width:100%;height:auto}
+.phone{height:88%;aspect-ratio:9/19.5;border-radius:32px;border:8px solid #111111;overflow:hidden;background:#111111;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.phone img{height:100%;object-fit:cover;object-position:top}
+/* workshop fan */
+.fanwrap{height:min(560px,80svh);position:relative;display:grid;place-items:center;margin-bottom:var(--s9);overflow-x:clip}
+.fan{position:relative;width:min(300px,64vw);height:min(400px,56svh)}
+.fc{position:absolute;inset:0;border-radius:24px;padding:var(--s5);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 56px rgba(0,0,0,.3);transition:transform .9s var(--ease);will-change:transform}
+.fc strong{font-size:56px;line-height:1;font-weight:700;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
+.fc h3{margin:0;font-size:24px;line-height:1.1;font-weight:700;letter-spacing:-0.02em}
+.fc p{margin:var(--s2) 0 0;font-size:15px;line-height:1.45;opacity:.9}
+.fc .ill{flex:1;display:grid;place-items:center}
+.fc .ill svg{width:60%;height:auto}
+.fc .ill{min-height:0;margin-block:var(--s3);overflow:hidden;border-radius:12px}
+.fc .ill img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px;display:block}
+
+/* reveal text */
+/* services */
+.svc{display:grid;gap:var(--s4);grid-template-columns:1fr}
+@media (min-width:900px){.svc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sv{border-radius:24px;padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s3);min-height:440px}
+.sv h3{margin:0 0 var(--s1);font-weight:700;font-size:clamp(28px,2.6vw,36px);line-height:1.05;letter-spacing:-0.025em}
+.sv p{margin:0;font-size:16px;line-height:1.5;opacity:.9;max-width:40ch}
+.sv ul{list-style:none;margin:auto 0 0;padding:var(--s5) 0 0;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sv li{font-size:14px;font-weight:600;padding:var(--s2) var(--s3);border-radius:999px;border:1.5px solid currentColor}
+.eng{display:grid;grid-template-columns:1fr;gap:0 var(--s5);margin-top:var(--s7);border-top:1px solid var(--line)}
+@media (min-width:900px){.eng{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.eng>div{padding-block:var(--s5);border-bottom:1px solid var(--line)}
+@media (min-width:900px){.eng>div{border-bottom:0}}
+.eng .d{display:block;font-weight:700;font-size:clamp(32px,3.6vw,48px);line-height:1;letter-spacing:-0.035em;color:var(--acc-tx)}
+.eng h3{margin:var(--s4) 0 0;font-weight:600;font-size:20px;letter-spacing:-0.01em}
+.eng p{margin:var(--s2) 0 0;color:var(--mute);font-size:16px;max-width:38ch}
+
+/* writing */
+#notes .sh{padding-bottom:var(--s6)}
+.notes{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.notes li{display:grid;grid-template-columns:1fr;gap:var(--s3) var(--s7);padding-block:var(--s6);border-bottom:1px solid var(--line)}
+@media (min-width:900px){.notes li{grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr)}}
+@media (max-width:899px){.notes .tg{order:2}}
+.notes .tg{align-self:start;justify-self:start;font-size:14px;font-weight:600;padding:var(--s2) var(--s3);border-radius:999px;background:var(--raise);color:var(--mute)}
+.notes h3{margin:0;font-weight:600;font-size:clamp(22px,2.4vw,32px);line-height:1.15;letter-spacing:-0.02em;max-width:30ch;text-wrap:balance}
+.notes p{margin:var(--s3) 0 0;color:var(--mute);font-size:17px;line-height:1.6;max-width:60ch}
+.reveal{padding-block:var(--s10)}
+.reveal p{margin:0;font-weight:600;font-size:clamp(2rem,4.4vw,4rem);line-height:1.12;letter-spacing:-0.03em;max-width:22ch}
+.reveal p span{opacity:.18;transition:opacity .4s}
+.reveal p span.lit{opacity:1}
+.reveal p span.hi.lit{color:var(--acc-tx)}
+
+/* tools marquee */
+.tools{border-block:1px solid var(--line);overflow:hidden;padding-block:var(--s5)}
+.tools .row{display:flex;gap:var(--s7);white-space:nowrap;width:max-content;animation:slide 40s linear infinite;font-weight:600;font-size:28px;letter-spacing:-0.02em;color:var(--mute)}
+.tools .row span::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-left:var(--s7);vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* cta */
+.cta{padding-block:var(--s10)}
+.ctab{background:var(--acc);color:var(--acc-ink);border-radius:32px;padding:var(--s9) var(--s5);text-align:center;display:grid;gap:var(--s5);justify-items:center;position:relative;overflow:hidden}
+.ctab h2{margin:0;font-weight:700;font-size:clamp(2.5rem,7vw,6rem);line-height:.98;letter-spacing:-0.04em;max-width:12ch;text-wrap:balance}
+.ctab p{margin:0;font-size:18px;max-width:40ch}
+.ctab .btn{border-color:var(--acc-ink);color:var(--acc-ink)}
+.ctab .btn:hover{background:var(--acc-ink);color:var(--acc)}
+.foot{padding-block:var(--s6) var(--s10);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3);color:var(--mute)}
+.foot a{min-height:44px;display:inline-flex;align-items:center;color:var(--fg)}
+
+/* reduced motion: unpin everything */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #bring,#process{height:auto}
+  .pin .stick{position:relative;height:auto;padding-block:var(--s9)}
+  .marq{position:relative;top:auto;transform:none;white-space:normal;font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:var(--s7);padding-inline:var(--gl)}
+  .deck{height:auto;width:100%;display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding-inline:var(--gl)}
+  .card,.card.next,.card.past{position:relative;transform:none;opacity:1;min-height:400px}
+  .prog{display:none}
+  .steps li{color:var(--fg)}.steps li p{display:block}.steps li:not(.on){display:grid}
+  .dev .lay{position:relative;inset:auto}.dev .lay:not(:nth-child(5)){display:none}.dev .lay:nth-child(5){opacity:1;transform:none}
+  .dc{transition:none}.wd[open]{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">altmetry.</a>
+  <div class="tr8">
+    <a class="lang" href="/" hreflang="en" lang="en" aria-label="English">EN</a>
+    <a class="talk" href="#contact"><span class="lb">Görüşelim</span> <span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span></a>
+    <button class="menu-btn" id="mb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ov"><i></i></button>
+  </div>
+</div></header>
+<nav class="overlay" id="ov" aria-label="Ana menü" hidden><div class="wrap"><ul>
+  <li><a href="#services">Hizmetler</a></li><li><a href="#process">AI geçişi</a></li><li><a href="#work">Çalışmalar</a></li><li><a href="#notes">Yazılar</a></li><li><a href="#workshop">Oyun atölyesi</a></li><li><a href="#contact">İletişim</a></li>
+</ul></div></nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="floaters" id="fl" aria-hidden="true">
+      <div class="fl f1 k1" style="left:8%;top:20%" data-d="22"><i></i>Teşhis <small>1 hafta</small></div>
+      <div class="fl f2 k2" style="right:9%;top:24%" data-d="-28"><i></i>Pilot <small>4–6 hafta</small></div>
+      <div class="fl f3 k3" style="left:12%;bottom:18%;border:1px solid var(--line)" data-d="-18"><i></i>AI politikası <small>tek sayfa</small></div>
+      <div class="fl f4 k4" style="right:12%;bottom:20%" data-d="30"><i></i>Süreç haritası <small>ekibinizle</small></div>
+    </div>
+    <div class="wrap">
+      <h1>Ekibinizin elle yaptığı işi <em>yapay zekâya devrediyoruz.</em></h1>
+      <p>20 ile 250 kişi arası şirketler için uygulamalı yapay zekâ. En çok saati yiyen süreçten başlıyor, bir pilotla kanıtlıyoruz. Son karar her zaman bir insanda kalıyor.</p>
+      <div class="btns"><a class="btn pri" href="#services">Ne yapıyoruz</a><a class="btn ghost" href="#contact">Görüşelim</a></div>
+    </div>
+  </section>
+
+  <section class="pin" id="bring" data-scene="bring" aria-label="Nasıl kuruyoruz">
+    <div class="stick">
+      <h2 class="sr">Nasıl kuruyoruz</h2>
+      <div class="marq" id="marq" aria-hidden="true"><span>Elle yapılan işten</span><span>çalışan yapay zekâya.</span><span>Elle yapılan işten</span><span>çalışan yapay zekâya.</span><span>Elle yapılan işten</span><span>çalışan yapay zekâya.</span></div>
+      <div class="deck" id="deck">
+        <article class="card k1 now">
+          <div class="viz"><div class="fr" style="max-width:280px"><span class="lab">Çerçeve · 390 × 844</span><span class="gridfade"></span><span class="blk" style="left:16px;top:16px;width:48%;height:16px"></span><span class="blk" style="left:16px;top:48px;width:72%;height:8px;opacity:.5"></span><span class="blk" style="left:16px;bottom:16px;width:40%;height:32px;border-radius:999px"></span></div></div>
+          <div><h3>Önce Figma</h3><p>Tek satır kod yazılmadan önce her ekran tasarlanıyor.</p></div>
+        </article>
+        <article class="card k2 next">
+          <div class="viz"><div class="sw2"><span class="knob"></span><span class="a">Tasarım</span><span class="b">Kod</span></div></div>
+          <div><h3>Aynı eller</h3><p>Süreci çıkaran ekip çözümü de kuruyor, böylece devir teslimde hiçbir şey kaybolmuyor.</p></div>
+        </article>
+        <article class="card k3 next">
+          <div class="viz"><div class="trk"><div>Taslak</div><div>Tasarım</div><div>Kurulum</div><div class="live">Canlı</div></div></div>
+          <div><h3>Haftalar içinde işte</h3><p>Birkaç hafta içinde gerçek işte çalışan bir pilot. Sonra insanların takıldığı her yeri düzeltiyoruz.</p></div>
+        </article>
+        <article class="card k4 next">
+          <div class="viz"><div class="rul"><div><b style="width:8px"></b>8 px</div><div><b style="width:16px"></b>16 px</div><div><b style="width:24px"></b>24 px</div><div><b style="width:44px"></b>44 px dokunma alanı</div><div><b style="width:96px"></b>75 karakterlik satır</div></div></div>
+          <div><h3>Her seferinde ölçülü</h3><p>8 px ızgarada boşluklar, 44 px dokunma alanları, rahat okunacak kısalıkta satırlar.</p></div>
+        </article>
+      </div>
+      <div class="prog" id="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sh"><h2>Ne yapıyoruz</h2><p>Yapay zekâyı iki yere yerleştiriyoruz: satışınıza ve günlük süreçlerinize. Altında kurallar ve ölçümden oluşan bir katman var.</p></div>
+      <div class="svc">
+        <article class="sv k1"><h3>Süreç iyileştirme</h3><p>Ekibin zamanını yiyen tekrar eden işleri ölçüp yapay zekâyla yeniden kuruyoruz. Yeni bir sisteme geçmeden, mevcut araçlarınızın arasında.</p><ul><li>Süreç haritalama</li><li>Doküman ve veri girişi</li><li>Şirket içi bilgi asistanı</li><li>ERP ve CRM entegrasyonu</li><li>Güncel raporlar</li></ul></article>
+        <article class="sv k2"><h3>Satış ve pazarlama</h3><p>Doğru müşteriyi bulup ona kendi gündemine göre yazılmış bir mesajla ulaşıyor, teklifi hızla çıkarıyoruz.</p><ul><li>İdeal müşteri profili</li><li>Hedef liste</li><li>Kişiselleştirilmiş ulaşma</li><li>Teklif ve RFP asistanı</li><li>CRM veri temizliği</li></ul></article>
+        <article class="sv k4"><h3>Kurallar ve ölçüm</h3><p>Güvenli ve kurallı çalışan, işe yarayıp yaramadığı sayıyla görülen yapay zekâ. Diğer iki alanın temeli.</p><ul><li>AI kullanım politikası</li><li>Yetki ve onay yapısı</li><li>KVKK ve veri güvenliği</li><li>Benimseme ve değer ölçümü</li><li>Ekip eğitimi</li></ul></article>
+      </div>
+      <div class="eng" aria-label="Başlamanın üç yolu">
+        <div><span class="d">1 hafta</span><h3>AI hazırlık teşhisi</h3><p>Ekip görüşmeleri, süreç ve veri incelemesi, öncelikli üç fırsat ve her biri için ölçü ile yol haritası.</p></div>
+        <div><span class="d">4–6 hafta</span><h3>Pilot</h3><p>Tek bir süreçte gerçek işte çalışan çözüm, ekip eğitimi ve önce/sonra karşılaştırması.</p></div>
+        <div><span class="d">Aylık</span><h3>AI ortaklığı</h3><p>Yarı zamanlı yapay zekâ ve teknoloji liderliği: yeni süreçlere yaygınlaştırma, ölçüm, kuralları güncel tutma ve ekip desteği.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pin" id="process" aria-label="AI geçişi nasıl ilerliyor">
+    <div class="stick">
+      <div class="wrap mk">
+        <div>
+          <h2>AI geçişi nasıl ilerliyor</h2>
+          <ol class="steps" id="steps"><span class="bar" id="sbar" aria-hidden="true"></span>
+            <li class="on"><b>01</b><div><h3>Dinle</h3><p>Ekiple birebir konuşuyor; süreçleri, verileri ve araçları inceliyoruz. Çoğu zaman başlangıç noktası, her pazartesi elle düzeltilen o tablo oluyor.</p></div></li>
+            <li><b>02</b><div><h3>Önceliklendir</h3><p>Etkisi en büyük iki üç fırsatı seçiyor, her birinin nasıl ölçüleceğini daha hiçbir şey kurulmadan yazıyoruz.</p></div></li>
+            <li><b>03</b><div><h3>Pilot kur</h3><p>Tek süreç, mevcut araçlarınız, ekibinizin içinde. Yeni bir sisteme geçmeniz gerekmiyor.</p></div></li>
+            <li><b>04</b><div><h3>Devreye al</h3><p>Pilot gerçek işte çalışıyor. Nerede aksadığını izliyor, düzeltiyor, ekibi eğitiyor ve kuralları yazıyoruz.</p></div></li>
+            <li><b>05</b><div><h3>İşe yarayanı büyüt</h3><p>Sayıları başlangıç noktasıyla karşılaştırıyor, işe yarayanı diğer ekiplere ve süreçlere taşıyoruz.</p></div></li>
+          </ol>
+        </div>
+        <div class="dev" aria-hidden="true">
+          <div class="chrome"><i></i><i></i><i></i><span id="durl">pazartesi-raporu.xlsx</span></div>
+          <div class="lay on"><div class="sheet"><i class="hd"></i><i class="hd"></i><i class="hd"></i><i class="hd"></i><i class="hd"></i><i class="hd"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="bad"></i><i></i><i class="bad"></i><i></i><i></i><i></i><i></i><i class="bad"></i><i></i><i></i><i></i><i></i><i></i><i class="bad"></i><i></i><i class="bad"></i><i></i></div><div class="clock"><small>Her pazartesi</small>09:00 → 11:40</div></div>
+          <div class="lay"><div class="wire"><i></i><div class="main"><i class="sel"></i><i></i><i></i></div></div></div>
+          <div class="lay"><div class="code"><div><em>1</em><b style="width:30%;background:var(--acc)"></b></div><div><em>2</em><b style="width:55%;background:color-mix(in oklab,var(--fg) 30%,transparent)"></b></div><div><em>3</em><b style="width:42%;background:color-mix(in oklab,var(--fg) 30%,transparent)"></b></div><div><em>4</em><b style="width:68%;background:#7DA6FF"></b></div><div><em>5</em><b style="width:24%;background:color-mix(in oklab,var(--fg) 30%,transparent)"></b></div><div><em>6</em><b style="width:50%;background:#FF8A65"></b></div><div><em>7</em><b style="width:36%;background:color-mix(in oklab,var(--fg) 30%,transparent)"></b></div><div><em>8</em><b style="width:60%;background:var(--acc)"></b></div><div><em>9</em><b style="width:28%;background:color-mix(in oklab,var(--fg) 30%,transparent)"></b></div><div><em>10</em><b style="width:45%;background:#7DA6FF"></b></div></div></div>
+          <div class="lay"><div class="live"><div class="hb"><strong>Pazartesi raporu tek tıkla hazır</strong><span>Raporu oluştur</span></div><div class="cards"><i></i><i></i><i></i></div></div><span class="badge"><i></i>Canlı</span></div>
+          <div class="lay"><div class="watch"><svg viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M0 190 L60 175 L120 178 L180 140 L240 120 L300 80 L360 60 L400 40" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 190 L60 175 L120 178 L180 140 L240 120 L300 80 L360 60 L400 40 L400 220 L0 220Z" fill="var(--acc)" opacity=".12"/></svg><div class="toast"><small>Geri bildirim · Salı</small>“Raporu e-postayla da gönderebilir mi?” Aynı hafta eklendi.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sh"><h2>Kurup yayına aldıklarımız</h2><p>Kendi ürünlerimiz ve müşterilerimiz için yaptıklarımız. Hepsini baştan sona biz tasarlayıp kodladık.</p></div>
+      <p class="hint"><span class="m">Kartları tutup taşıyabilirsiniz. Açmak için tıklayın.</span><span class="t">Açmak için bir karta dokunun.</span></p>
+      <div class="desk" id="desk"></div>
+    </div>
+    <dialog class="wd" id="wd" aria-labelledby="wd-t"><button class="x" type="button" aria-label="Kapat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div class="inn" id="wd-in"></div></dialog>
+  </section>
+
+  <section class="reveal"><div class="wrap"><p id="rv">Saatlerin kaybolduğu yerden başlıyoruz: her pazartesi birinin elle düzelttiği tablo, eski dosyalardan toplanan teklif, kimsenin güvenmediği rapor. Sonra onu haritalıyor, kuruyor ve ölçüyoruz.</p></div></section>
+
+  <section id="notes">
+    <div class="wrap">
+      <div class="sh"><h2>Yazdıklarımız</h2><p>Danışmanlık ve yapay zekâya geçiş üzerine, gerçek ekiplerde gördüklerimizden kısa yazılar.</p></div>
+      <ol class="notes">
+        <li><span class="tg">Kurallar ve ölçüm</span><div><h3>“Yapay zekâ kullanıyoruz” ile “yapay zekâdan değer alıyoruz” aynı cümle değil</h3><p>Kaç kişinin kullandığı tek başına pek bir şey söylemiyor. Benimsemeyi ve değeri ayrı ölçün; küçük bir şirket için üç basit ölçü yeter: o işe harcanan süre, işin ne sıklıkla hatayla geri döndüğü ve ekibin aracı haftada kaç gün kullandığı.</p></div></li>
+        <li><span class="tg">Satış ve pazarlama</span><div><h3>Teklif hazırlığında en değerli veriniz geçmiş teklifleriniz</h3><p>Bir teklifin büyük kısmı önceki tekliflerde zaten yazılmış durumda. Zaman doğru eski dosyayı bulmaya ve güncel olmayan kısmı düzeltmeye gidiyor. Kütüphanenizden beslenen bir asistan ilk taslağı çıkarıyor; fiyat, özel şartlar ve son kontrol insanda kalıyor.</p></div></li>
+        <li><span class="tg">Kurallar ve ölçüm</span><div><h3>10 kişilik bir şirketin AI kullanım politikası tek sayfaya sığar</h3><p>Dört soru yeter: Hangi araçlar onaylı? Hangi veri hiçbir araca girmez? Bir yapay zekâ ajanı neye dokunabilir ve bunu kim onaylar? Bir şey ters giderse kime haber verilir? Ekiple bir kez birlikte okuyun, üç ayda bir güncelleyin.</p></div></li>
+        <li><span class="tg">Satış ve pazarlama</span><div><h3>Soğuk mesajı ısıtan şey, karşı tarafın gündemini bilmek</h3><p>Yıllardır hayır diyen bir firmayı fiyat indirimi nadiren kazanır; onların pazarı hakkında işe yarar bir bilgiyle açmak kazanır. Bu araştırma eskiden her firma için elle yapılıyordu. Bugün yapay zekâ yüzlercesi için yapabiliyor ve her mesaj yine tek bir okur için yazılıyor.</p></div></li>
+        <li><span class="tg">Süreç iyileştirme</span><div><h3>Pilot, nerede kırıldığını görmek için yapılır</h3><p>Yapay zekâ projelerinin çoğu büyük bir planla başlar ve sunumda kalır. Biz tersinden gidiyoruz: tek süreç, önce yazılan başarı ölçüsü, gerçek işte dört ila altı hafta. Sayılar tutarsa büyütüyoruz.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="workshop">
+    <div class="wrap"><div class="sh"><h2>Oyun atölyesi</h2><p>Evde çocuklar için yaptığımız küçük şeyler. Biri artık App Store’da.</p></div></div>
+    <div class="fanwrap" id="fanwrap"><div class="fan" id="fan"></div></div>
+  </section>
+
+  <div class="tools"><p class="sr">Kullandığımız araçlar: Figma, Next.js, React Native, Expo, Supabase, Vercel, Capacitor, Playwright, Claude.</p><div class="row" aria-hidden="true"><span>Figma</span><span>Next.js</span><span>React Native</span><span>Expo</span><span>Supabase</span><span>Vercel</span><span>Capacitor</span><span>Playwright</span><span>Claude</span><span>Figma</span><span>Next.js</span><span>React Native</span><span>Expo</span><span>Supabase</span><span>Vercel</span><span>Capacitor</span><span>Playwright</span><span>Claude</span></div></div>
+
+  <section class="cta" id="contact"><div class="wrap"><div class="ctab">
+    <h2>Düzeltmeye değer kayıp bir saatiniz mi var?</h2>
+    <p>Zamanın nereye gittiğini anlatın. Yapay zekânın bunu çözüp çözemeyeceğini ve nereden başlanacağını dürüstçe söyleyelim.</p>
+    <a class="btn" href="mailto:info@altmetry.com">info@altmetry.com</a>
+  </div></div></section>
+</main>
+<footer class="wrap foot"><span>altmetry. · 2026</span><a href="mailto:info@altmetry.com">info@altmetry.com</a></footer>
+
+<script>
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement;
+
+
+
+  /* menu */
+  var mb=document.getElementById('mb'),ov=document.getElementById('ov');
+  function menu(on){if(on){ov.hidden=false;requestAnimationFrame(function(){ov.classList.add('on');var f=ov.querySelector('a');if(f)f.focus({preventScroll:true})})}else{ov.classList.remove('on');setTimeout(function(){if(!ov.classList.contains('on'))ov.hidden=true},800)}mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Menüyü kapat':'Menüyü aç')}
+  mb.addEventListener('click',function(){menu(mb.getAttribute('aria-expanded')!=='true')});
+  ov.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true'){menu(false);mb.focus()}});
+
+  /* data */
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var W=[
+    {n:'Infaiwor',img:'/img/infaiwor.jpg',kind:'web',url:'app · Dimensions',grp:'Kendi ürünümüz',what:'Çalışanları WhatsApp ve Teams içinde dinliyor, İK’ya harekete geçebileceği net başlıklar veriyor.',tags:['Web + sohbet','İK','Avrupa'],st:'Pilot',g:'#2F5BEA',gi:'#FFFFFF',scene:'infaiwor'},
+    {n:'Prediction Terminal',img:'/img/pt.jpg',kind:'web',url:'prediction-terminal.com',grp:'Müşteri',what:'Bir tahmin piyasası terminali için ürün çalışması ve kendi alan adıyla yayına alma.',tags:['Web uygulaması','Next.js'],st:'Canlı',g:'#0B0D10',gi:'#46D483',word:'PT'},
+    {n:'İlyas Avukatlık',img:'/img/ilyas.jpg',kind:'web',url:'ilyasavukatlikburosu.com',grp:'Müşteri',what:'İstanbul’da bir hukuk bürosu için iki ayrı yönde, Türkçe tipografiye tam uyumlu yeniden tasarım.',tags:['Web sitesi'],st:'Önizleme',g:'#141414',gi:'#F7F7F7',word:'İlyas'},
+    {n:'Kead',img:'/img/kead.jpg',kind:'phone',url:'',grp:'Müşteri',what:'Ebeveynlerin yaşa ve konuya göre çocuk kitabı bulup değerlendirmesine yardım ediyor.',tags:['iOS uygulaması','Figma'],st:'Tasarımda',g:'#FFD000',gi:'#0A353F',word:'Kead'}
+  ];
+  function scene(id,a){
+    if(id==='infaiwor')return '<svg viewBox="0 0 520 300" aria-hidden="true"><rect x="40" y="24" width="300" height="56" rx="20" fill="#FFFFFF"/><rect x="64" y="44" width="220" height="12" rx="6" fill="#2F5BEA" opacity=".55"/><rect x="180" y="100" width="300" height="56" rx="20" fill="#A7B4F0"/><rect x="204" y="120" width="200" height="12" rx="6" fill="#1A2A6C" opacity=".6"/><rect x="40" y="176" width="260" height="56" rx="20" fill="#FFFFFF"/><rect x="64" y="196" width="160" height="12" rx="6" fill="#2F5BEA" opacity=".55"/><rect x="40" y="252" width="112" height="32" rx="16" fill="none" stroke="#FFFFFF" stroke-width="2"/><rect x="164" y="252" width="136" height="32" rx="16" fill="#FFFFFF"/><rect x="312" y="252" width="96" height="32" rx="16" fill="none" stroke="#FFFFFF" stroke-width="2"/></svg>';
+    return '';
+  }
+  var cyc=['k1','k2','k3','k4'];
+  function artOf(w){return w.img?(w.kind==='phone'?'<div class="phone"><img src="'+w.img+'" alt="'+esc(w.n)+' uygulama ekranı" loading="lazy" draggable="false"></div>':'<div class="brw"><div class="bar"><i></i><i></i><i></i><span>'+esc(w.url)+'</span></div><img src="'+w.img+'" alt="'+esc(w.n)+' ekran görüntüsü" loading="lazy" draggable="false"></div>'):(w.scene?scene(w.scene,w.gi):'<span class="word">'+esc(w.word)+'</span>')}
+  var POS=[[.06,.06,-6,3],[.62,0,4,4],[.3,.86,5,1],[.9,.8,-4,2]],DK=['k1','k2','k4','k3'];
+  var desk=document.getElementById('desk'),wd=document.getElementById('wd'),wdIn=document.getElementById('wd-in');
+  desk.innerHTML=W.map(function(w,i){var q=POS[i%POS.length];
+    return '<article class="dc '+(DK[i]||cyc[i%4])+'" style="--x:'+q[0]+';--y:'+q[1]+';--r:'+q[2]+'deg;--z:'+(q[3]||i+1)+';--d:'+(i*.09).toFixed(2)+'s" data-i="'+i+'"><div class="ph" style="--g:'+w.g+';--gi:'+w.gi+'">'+artOf(w)+'</div><div class="cap"><h3>'+esc(w.n)+'</h3><span>'+esc(w.grp)+'</span></div><button class="open" type="button" aria-label="'+esc(w.n)+' kartını aç"></button></article>';
+  }).join('');
+  function openW(i){var w=W[i];
+    wdIn.innerHTML='<div class="ph" style="--g:'+w.g+';--gi:'+w.gi+'">'+artOf(w)+'</div><div class="txt"><h3 id="wd-t">'+esc(w.n)+'</h3><p class="what">'+esc(w.what)+'</p><div class="tags"><span class="pill"><i aria-hidden="true"></i>'+esc(w.st)+'</span><span>'+esc(w.grp)+'</span>'+w.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></div>';
+    wdIn.querySelectorAll('img').forEach(function(im){im.loading='eager'});
+    root.style.overflow='hidden';wd.showModal();}
+  wd.addEventListener('close',function(){root.style.overflow=''});
+  wd.querySelector('.x').addEventListener('click',function(){wd.close()});
+  wd.addEventListener('click',function(e){if(e.target===wd)wd.close()});
+  var topZ=20,dragged=null;
+  desk.addEventListener('pointerdown',function(e){
+    var c=e.target.closest('.dc');if(!c||e.button!==0||innerWidth<900||matchMedia('(hover:none)').matches)return;
+    var sx=e.clientX,sy=e.clientY,ol=c.offsetLeft,ot=c.offsetTop,moved=false;c.style.zIndex=++topZ;
+    try{c.setPointerCapture(e.pointerId)}catch(_){}
+    function mv(ev){var dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)<6)return;moved=true;c.classList.add('drag');
+      var W2=desk.clientWidth,H2=desk.clientHeight,cw=c.offsetWidth,ch=c.offsetHeight;
+      c.style.left=Math.max(-cw*.2,Math.min(W2-cw*.8,ol+dx))+'px';c.style.top=Math.max(-48,Math.min(H2-ch*.5,ot+dy))+'px';}
+    function up(){c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up);c.removeEventListener('pointercancel',up);c.classList.remove('drag');if(moved)dragged=c;}
+    c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  });
+  desk.addEventListener('click',function(e){var c=e.target.closest('.dc');if(!c)return;if(dragged===c){dragged=null;return}dragged=null;openW(+c.dataset.i)});
+  if(RM||!('IntersectionObserver' in window)){desk.classList.add('in','settled')}else{
+    var dio=new IntersectionObserver(function(es){if(es[0].isIntersecting){desk.classList.add('in');setTimeout(function(){desk.classList.add('settled')},1400);dio.disconnect()}},{threshold:.15});dio.observe(desk);}
+
+  var F=[
+    {n:'Kimya Şişesi',img:'/img/kimya.jpg',m:'50',l:'molekül',p:'Molekülleri atom atom kur, karıştırmak için telefonu salla. App Store’da.',k:'k1',svg:'<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M80 20h40v52l50 96a20 20 0 0 1-18 30H48a20 20 0 0 1-18-30l50-96z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M44 150h112l14 26a14 14 0 0 1-12 20H42a14 14 0 0 1-12-20z" fill="currentColor"/><circle cx="88" cy="126" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="112" cy="108" r="5" fill="currentColor"/></svg>'},
+    {n:'Renk Akışı',img:'/img/renk.jpg',m:'72',l:'bölüm',p:'Renkleri birleştir, sekiz ressamın otoportresini ortaya çıkar.',k:'k2'},
+    {n:'Atomun İçi',img:'/img/atom.jpg',m:'3',l:'sayfa',p:'Bir bilim sitesi, atomic-us.com adresinde yayında.',k:'k3'},
+    {n:'Ders Çantam',m:'1',l:'liste',p:'Bütün okul portallarındaki ödevler, her akşam tek listede.',k:'k4'}
+  ];
+  document.getElementById('fan').innerHTML=F.map(function(f,i){
+    return '<article class="fc '+f.k+'" data-i="'+i+'"><div><strong>'+f.m+'</strong> <span>'+f.l+'</span></div><div class="ill">'+(f.img?'<img src="'+f.img+'" alt="'+esc(f.n)+' ekranı" loading="lazy">':(f.svg||''))+'</div><div><h3>'+esc(f.n)+'</h3><p>'+esc(f.p)+'</p></div></article>';
+  }).join('');
+
+  /* reveal text into words */
+  var rv=document.getElementById('rv');var hi=['saat','kaybol','harital','kuruyor','ölçüyor'];
+  rv.innerHTML=rv.textContent.split(' ').map(function(w){var c=w.replace(/[^\p{L}]/gu,'').toLocaleLowerCase(document.documentElement.lang||'en');return '<span'+(hi.some(function(h){return c.indexOf(h)===0})?' class="hi"':'')+'>'+esc(w)+'</span>'}).join(' ');
+  var words=[].slice.call(rv.children);
+
+  if(RM){words.forEach(function(s){s.classList.add('lit')});layoutFan(1);return}
+
+  /* hero floaters follow pointer */
+  var fls=[].slice.call(document.querySelectorAll('.fl'));
+  addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;fls.forEach(function(f){var d=+f.dataset.d;f.style.transform='translate('+(x*d)+'px,'+(y*d)+'px) rotate('+(x*d/6)+'deg)'})},{passive:true});
+
+  var bring=document.getElementById('bring'),marq=document.getElementById('marq'),cards=[].slice.call(document.querySelectorAll('#deck .card')),dots=[].slice.call(document.querySelectorAll('#prog i'));
+  var proc=document.getElementById('process'),stepEls=[].slice.call(document.querySelectorAll('#steps li')),lays=[].slice.call(document.querySelectorAll('.dev .lay')),sbar=document.getElementById('sbar'),durl=document.getElementById('durl'),URLS=['pazartesi-raporu.xlsx','pilot planı · Pazartesi raporu','localhost:3000','rapor.sirketiniz.com','rapor.sirketiniz.com · 2. hafta'],lastS=-1;
+  var fanwrap=document.getElementById('fanwrap'),fcs=[].slice.call(document.querySelectorAll('.fc'));
+  var revealSec=rv.parentNode.parentNode;
+  function prog(el){var r=el.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}
+  function layoutFan(p){var n=fcs.length,sp=Math.min(innerWidth*(innerWidth<760?.13:.22),260);fcs.forEach(function(c,i){var o=i-(n-1)/2;c.style.transform='translateX('+(o*sp*p)+'px) translateY('+(Math.abs(o)*24*p)+'px) rotate('+(o*(4+8*p))+'deg)';c.style.zIndex=10-Math.abs(Math.round(o))})}
+  var last=-1;
+  function frame(){
+    var p=prog(bring);
+    marq.style.transform='translate('+(-p*(marq.scrollWidth-innerWidth))+'px,-50%)';
+    var idx=Math.min(cards.length-1,Math.floor(p*cards.length*0.999));
+    if(idx!==last){cards.forEach(function(c,i){c.className=c.className.replace(/\b(now|next|past)\b/g,'').trim()+' '+(i<idx?'past':i===idx?'now':'next')});dots.forEach(function(d,i){d.classList.toggle('on',i===idx)});last=idx}
+    var q=prog(proc),sa=Math.min(stepEls.length-1,Math.floor(q*stepEls.length*0.999));
+    if(sa!==lastS){stepEls.forEach(function(l,i){l.classList.toggle('on',i===sa)});lays.forEach(function(l,i){l.classList.toggle('on',i===sa)});durl.textContent=URLS[sa];var li=stepEls[sa];sbar.style.height=(li.offsetTop+li.offsetHeight-8)+'px';lastS=sa}
+    var fr=fanwrap.getBoundingClientRect();layoutFan(Math.max(0,Math.min(1,(innerHeight-fr.top)/(innerHeight*0.8))));
+    var rr=revealSec.getBoundingClientRect(),rp=Math.max(0,Math.min(1,(innerHeight*0.85-rr.top)/(rr.height*0.9)));var lit=Math.floor(rp*words.length);words.forEach(function(w,i){w.classList.toggle('lit',i<lit)});
+    ticking=false;
+  }
+  var ticking=false;function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+})();
+</script>
+</body>
+</html>

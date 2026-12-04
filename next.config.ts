@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     root: path.join(__dirname),
   },
   async rewrites() {
-    return { beforeFiles: [{ source: "/", destination: "/index.html" }], afterFiles: [], fallback: [] };
+    return { beforeFiles: [{ source: "/", destination: "/index.html" }, { source: "/tr", destination: "/tr/index.html" }], afterFiles: [], fallback: [] };
   },
   async redirects() {
     return [
@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       { source: "/studio", destination: "/", permanent: false },
       { source: "/contact", destination: "/#contact", permanent: false },
       { source: "/index.html", destination: "/", permanent: true },
+      { source: "/tr/index.html", destination: "/tr", permanent: true },
     ];
   },
   images: {

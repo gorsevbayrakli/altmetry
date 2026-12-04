@@ -465,7 +465,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var W=[
     {n:'Infaiwor',img:'img/infaiwor.jpg',kind:'web',url:'app · Dimensions',grp:'Our product',what:'Listens to employees inside WhatsApp and Teams and gives HR clear labels to act on.',tags:['Web + chat','HR','Europe'],st:'Pilot',g:'#2F5BEA',gi:'#FFFFFF',scene:'infaiwor'},
-    {n:'Ninefold',img:'img/ninefold.jpg',kind:'web',url:'ninefold · sign in',grp:'Our product',what:'Turns a brand’s context into ready-to-publish social content.',tags:['Web app'],st:'Beta',g:'#E9E7E1',gi:'#14161B',word:'Ninefold'},
     {n:'Prediction Terminal',img:'img/pt.jpg',kind:'web',url:'prediction-terminal.com',grp:'Client',what:'Product work and custom-domain launch for a prediction-market terminal.',tags:['Web app','Next.js'],st:'Live',g:'#0B0D10',gi:'#46D483',word:'PT'},
     {n:'İlyas Avukatlık',img:'img/ilyas.jpg',kind:'web',url:'ilyasavukatlikburosu.com',grp:'Client',what:'Redesign for an Istanbul law firm, in two directions, with full Turkish typography.',tags:['Website'],st:'Preview',g:'#141414',gi:'#F7F7F7',word:'İlyas'},
     {n:'Kead',img:'img/kead.jpg',kind:'phone',url:'',grp:'Client',what:'Helps parents find and review children’s books by age and topic.',tags:['iOS app','Figma'],st:'In design',g:'#FFD000',gi:'#0A353F',word:'Kead'}
@@ -476,7 +475,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   }
   var cyc=['k1','k2','k3','k4'];
   function artOf(w){return w.img?(w.kind==='phone'?'<div class="phone"><img src="'+w.img+'" alt="'+esc(w.n)+' app screen" loading="lazy" draggable="false"></div>':'<div class="brw"><div class="bar"><i></i><i></i><i></i><span>'+esc(w.url)+'</span></div><img src="'+w.img+'" alt="'+esc(w.n)+' screenshot" loading="lazy" draggable="false"></div>'):(w.scene?scene(w.scene,w.gi):'<span class="word">'+esc(w.word)+'</span>')}
-  var POS=[[0,.1,-6,3],[.5,0,4,4],[1,.15,-3,5],[.26,.9,5,1],[.74,.86,-5,2]],DK=['k1','k2','k4','k4','k3'];
+  var POS=[[.06,.06,-6,3],[.62,0,4,4],[.3,.86,5,1],[.9,.8,-4,2]],DK=['k1','k2','k4','k3'];
   var desk=document.getElementById('desk'),wd=document.getElementById('wd'),wdIn=document.getElementById('wd-in');
   desk.innerHTML=W.map(function(w,i){var q=POS[i%POS.length];
     return '<article class="dc '+(DK[i]||cyc[i%4])+'" style="--x:'+q[0]+';--y:'+q[1]+';--r:'+q[2]+'deg;--z:'+(q[3]||i+1)+';--d:'+(i*.09).toFixed(2)+'s" data-i="'+i+'"><div class="ph" style="--g:'+w.g+';--gi:'+w.gi+'">'+artOf(w)+'</div><div class="cap"><h3>'+esc(w.n)+'</h3><span>'+esc(w.grp)+'</span></div><button class="open" type="button" aria-label="Open '+esc(w.n)+'"></button></article>';
